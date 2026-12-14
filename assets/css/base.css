@@ -6,8 +6,6 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--navbar-h) + 1rem);
-  /* the theme draws its own hover/pressed states, so the UA tap flash only
-     smears the rounded controls and links; it inherits into the whole page */
   -webkit-tap-highlight-color: transparent;
 }
 html.dark { color-scheme: dark; }
@@ -22,9 +20,6 @@ body {
   font-size: 15px;
   line-height: 1.7;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
-  /* `clip` where supported: a hidden overflow makes the body a scroll container,
-     and mobile Safari then scrolls fixed children (the progress bar) away with
-     the page; `hidden` stays as the fallback. */
   overflow-x: hidden;
   overflow-x: clip;
 }
@@ -80,7 +75,7 @@ hr { border: none; border-top: 1px solid var(--line-divider); }
 .btn-icon:hover { background: var(--btn-plain-bg-hover); }
 .btn-icon:active { background: var(--btn-plain-bg-active); transform: scale(0.92); }
 
-/* round floating controls (back-to-top, floating TOC) */
+/* floating button */
 .fab {
   width: 2.9rem; height: 2.9rem; display: inline-flex; align-items: center; justify-content: center;
   border: none; border-radius: 50%;

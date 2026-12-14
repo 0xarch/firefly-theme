@@ -1,9 +1,6 @@
-/* ==========================================================================
+/* =================
    Navbar
-   The bar keeps the upstream strategy: a card-tinted, blurred surface that is
-   always visible, sized to the content column (92vw on xl, capped at the page
-   width) and rounded on its bottom corners.
-   ========================================================================== */
+   ================= */
 #navbar {
   position: fixed; top: 0; left: 50%; transform: translateX(-50%);
   z-index: var(--z-navbar);
@@ -27,8 +24,9 @@ body[data-navbar-mode="static"] #navbar { position: absolute; }
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-#navbar[data-width-full="true"] { width: 100%; max-width: none; padding: 0; }
-#navbar[data-width-full="true"] .navbar-inner { border-radius: 0; }
+#navbar[data-width-full="true"] { width: 100%; max-width: none; padding: 0;
+  .navbar-inner { border-radius: 0; }
+}
 
 /* banner mode: always a translucent glass surface (mobile only on the home
    page, where the wallpaper is actually behind it) */

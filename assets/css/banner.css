@@ -34,10 +34,6 @@ body.is-home { --banner-h: var(--banner-height-home); }
 .banner-home-title { font-weight: 800; line-height: 1.1; letter-spacing: 0.02em; font-size: var(--banner-title-size, 4.5rem); overflow-wrap: break-word; }
 .banner-home-subtitle { font-weight: 500; opacity: 0.92; font-size: var(--banner-subtitle-size, 1.5rem); }
 
-/* Upstream's per-tier hero sizes: the title is capped against the viewport and
-   the text block widens as the screen narrows, so a long title cannot wrap
-   down into the content panel that overlaps the banner from below (the panel
-   keeps pointer-events off the banner area, see the content-panel rules). */
 @media (max-width: 1023px) {
   .banner-home-text { width: 85%; }
   .banner-home-title { font-size: min(var(--banner-title-size, 4.5rem), 7vw); }
