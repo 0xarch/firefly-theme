@@ -77,6 +77,7 @@
 }
 
 :root.dark {
+  --selection-bg: oklch(0.40 0.08 var(--hue));
   --primary: oklch(0.75 0.14 var(--hue));
   --page-bg: oklch(0.16 0.014 var(--hue));
   --card-bg: oklch(0.23 0.015 var(--hue));
