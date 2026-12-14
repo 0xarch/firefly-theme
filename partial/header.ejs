@@ -61,6 +61,7 @@ const runtimeConfig = {
   searchLimit: (theme.search && Number(theme.search.limit)) || 12,
   searchHotkey: !(theme.search && theme.search.hotkey === false),
   pjax: true,
+  copyIcon: partial("icon", { name: "material-symbols:content-copy-outline", size: 18 }),
   siteStats: {
     startDate: siteStats.startDate || "",
     lastPostDate: lastActivity ? lastActivity.toISOString() : "",

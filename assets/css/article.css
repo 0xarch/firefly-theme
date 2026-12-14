@@ -197,12 +197,14 @@
 .markdown .code-block { position: relative; }
 .code-copy {
   position: absolute; top: 0.5rem; right: 0.5rem;
-  font-size: 0.72rem; padding: 0.2rem 0.55rem; border: none; border-radius: 0.35rem;
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  padding: 0; border: none; border-radius: 0.35rem;
   background: color-mix(in srgb, var(--codeblock-fg) 12%, transparent);
   color: var(--codeblock-fg); opacity: 0;
   transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .code-block:hover .code-copy, .code-copy:focus { opacity: 1; }
+.code-copy.copied { color: var(--primary); }
 .code-copy:hover { background: color-mix(in srgb, var(--codeblock-fg) 22%, transparent); }
 .code-copy:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
