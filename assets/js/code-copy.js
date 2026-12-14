@@ -8,6 +8,10 @@ function initCodeCopy(root) {
     // runtime; a copy button inside would corrupt the source
     if (pre.classList.contains("mermaid")) return;
     pre.dataset.copy = "1";
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-block";
+    pre.before(wrapper);
+    wrapper.appendChild(pre);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "code-copy";
@@ -20,7 +24,7 @@ function initCodeCopy(root) {
         setTimeout(function () { btn.textContent = (CFG.i18n && CFG.i18n.copy) || "copy"; }, 1500);
       });
     });
-    pre.appendChild(btn);
+    wrapper.appendChild(btn);
   });
 }
 
