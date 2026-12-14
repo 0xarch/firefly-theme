@@ -102,6 +102,7 @@
   --text-50: rgb(255 255 255 / 0.5);
   --text-30: rgb(255 255 255 / 0.3);
 
+  --codeblock-outline: color-mix(in srgb, var(--codeblock-fg) 18%, var(--card-bg));
   --codeblock-bg: #282c34;
   --codeblock-fg: #abb2bf;
   --codeblock-scrollbar: rgb(255 255 255 / 0.4);

@@ -34,8 +34,7 @@
 /* Code blocks are scoped to a <pre> that actually contains <code>: a plain
    <pre> keeps the browser default. The container carries the surface, outline
    and scrollbar; the code element carries the base text colour. The outline
-   uses the page background so the block sits in its own colour ring instead of
-   fighting the card surface. */
+   follows the theme tokens, with a softer edge against dark cards. */
 .markdown pre:has(code) {
   background: var(--codeblock-bg);
   padding: 1rem 1.15rem; border-radius: var(--radius-md); overflow-x: auto;
