@@ -16,13 +16,39 @@ function initSearch() {
   const list = $("#search-results");
   const empty = $("#search-empty");
   const hint = $("#search-hint");
-  // parsing is deferred until the panel is first opened; the inline JSON index
-  // keeps search working without an extra route or request
+  // Parsing is deferred until first use. When ngwg-ext-search is enabled, the
+  // generated versioned index is fetched from the URL exposed by Core.
   let docs = null;
+  let docsPromise = null;
+  function normalize(items) {
+    return (Array.isArray(items) ? items : []).map(function (d) {
+      return {
+        u: d.u || d.url || "",
+        t: d.t || d.title || "",
+        d: d.d || d.date || "",
+        g: d.g || d.tags || [],
+        c: d.c || d.categories || [],
+        x: d.x || d.description || d.content || "",
+      };
+    });
+  }
   function loadDocs() {
     if (docs) return docs;
     const indexEl = $("#search-index");
-    try { docs = JSON.parse((indexEl && indexEl.textContent) || "[]"); } catch (e) { docs = []; }
+    const url = indexEl && indexEl.dataset.url;
+    if (url && !docsPromise) {
+      docsPromise = fetch(url, { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }).then(function (payload) {
+        docs = normalize(payload && payload.items);
+        return docs;
+      }).catch(function () { docs = []; return docs; });
+      return docsPromise;
+    }
+    try {
+      docs = normalize(JSON.parse((indexEl && indexEl.textContent) || "[]"));
+    } catch (e) { docs = []; }
     return docs;
   }
   const limit = Number(CFG.searchLimit) || 12;
@@ -74,7 +100,7 @@ function initSearch() {
     const tokens = tokensOf(q);
     if (!tokens.length) return [];
     const hits = [];
-    loadDocs().forEach(function (d) {
+    (docs || []).forEach(function (d) {
       const title = String(d.t || "").toLowerCase();
       const tags = (d.g || []).join(" ").toLowerCase();
       const cats = (d.c || []).join(" ").toLowerCase();
@@ -134,7 +160,9 @@ function initSearch() {
   }
 
   function open() {
-    loadDocs();
+    Promise.resolve(loadDocs()).then(function () {
+      if (input && input.value.trim()) render(find(input.value.trim()), tokensOf(input.value.trim()));
+    });
     lastFocus = document.activeElement;
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
@@ -179,7 +207,7 @@ function initSearch() {
         const q = input.value.trim();
         if (hint) hint.hidden = q !== "";
         if (!q) { render([], []); if (empty) empty.hidden = true; return; }
-        render(find(q), tokensOf(q));
+        Promise.resolve(loadDocs()).then(function () { render(find(q), tokensOf(q)); });
       }, 120);
     });
     input.addEventListener("keydown", function (e) {

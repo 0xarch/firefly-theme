@@ -18,14 +18,14 @@ const defaultHue = Number.isFinite(Number(themeColorCfg.hue)) ? Number(themeColo
 // `name` may reference an i18n key under `nav` (theme.yaml ships the defaults)
 const label = (name) => (t.nav && Object.prototype.hasOwnProperty.call(t.nav, name) && t.nav[name]) || name;
 
-// client-side search: a tiny JSON index of every post, rendered next to the
-// navbar and filtered by assets/js/search.js. `site.posts` is already sliced on
-// listing pages, so build it from the archive groups instead.
+// Client-side search consumes ngwg-ext-search when enabled. The fallback
+// inline index keeps the theme useful when the optional plugin is absent.
 const searchCfg = theme.search || {};
 const searchOn = searchCfg.enable === true;
 const searchExcerpt = Number.isFinite(Number(searchCfg.excerptLength)) ? Number(searchCfg.excerptLength) : 120;
+const searchIndexUrl = site.extra && site.extra.search && site.extra.search.indexPath || "";
 let searchJson = "";
-if (searchOn) {
+if (searchOn && !searchIndexUrl) {
   const allPosts = (site.archives && site.archives.length)
     ? site.archives.reduce((acc, g) => acc.concat(g.posts || []), [])
     : (site.posts || []);
@@ -183,5 +183,5 @@ const isActive = (u) => {
     <p id="search-empty" class="search-empty" hidden><%= t.search.empty %></p>
   </div>
 </div>
-<script type="application/json" id="search-index"><%- searchJson %></script>
+<script type="application/json" id="search-index" data-url="<%= searchIndexUrl %>"><%- searchJson %></script>
 <% } %>
